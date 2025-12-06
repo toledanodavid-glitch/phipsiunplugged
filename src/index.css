@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body { 
+        @apply bg-paper text-ink antialiased;
+        overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 6px; background: transparent; }
+    ::-webkit-scrollbar-thumb { @apply bg-border rounded-full; }
+}
+
+@layer components {
+    .glass-panel { 
+        @apply bg-surface/95 backdrop-blur-md border-b border-border shadow-sm;
+    }
+
+    .glass-card {
+        @apply bg-surface border border-border rounded-xl transition-all duration-300 relative overflow-hidden shadow-sm;
+    }
+    
+    .glass-card:hover {
+        @apply border-accent -translate-y-1 shadow-tech-hover;
+    }
+
+    .glass-card::before {
+        content: '';
+        @apply absolute top-0 left-0 w-1 h-full bg-accent opacity-0 transition-opacity duration-300;
+    }
+    .glass-card:hover::before { @apply opacity-100; }
+
+    .text-balance { text-wrap: balance; }
+
+    /* EMPR Diagram */
+    .empr-node {
+        @apply absolute transition-transform duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] cursor-pointer w-[110px] h-[110px] rounded-full flex items-center justify-center flex-col border-4 bg-surface shadow-xl text-ink font-extrabold z-10 box-border;
+    }
+    .empr-node:hover { transform: scale(1.1) translateZ(30px) rotateX(-45deg) rotateY(0deg) rotateZ(-45deg); }
+
+    .grid-flow-e { @apply bg-amber-50 border-l-4 border-warning; }
+    .grid-flow-m { @apply bg-blue-50 border-l-4 border-accent; }
+    .grid-flow-p { @apply bg-purple-50 border-l-4 border-highlight; }
+    .grid-flow-r { @apply bg-red-50 border-l-4 border-danger; }
+
+    .empr-link { @apply stroke-slate-400 stroke-2 opacity-40 transition-all duration-300; }
+    .empr-link:hover { @apply stroke-accent stroke-[4px] opacity-100; }
+}

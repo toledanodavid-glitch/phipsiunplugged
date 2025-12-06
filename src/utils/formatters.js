@@ -1,0 +1,31 @@
+export const formatMath = (text) => {
+    if (!text) return '';
+    return text
+        .replace(/\$(\\kappa)\$/g, '<span class="font-bold font-mono text-accent bg-blue-50 px-1 rounded">κ</span>')
+        .replace(/\$g_0\$/g, '<span class="font-bold font-mono text-accent bg-blue-50 px-1 rounded">g₀</span>')
+        .replace(/\$\[R\]\$/g, '<span class="font-bold font-mono text-danger bg-red-50 px-1 rounded">[R]</span>')
+        .replace(/\$\\delta\$/g, '<span class="font-bold font-mono text-warning bg-amber-50 px-1 rounded">δ</span>')
+        .replace(/\$j\$/g, '<span class="font-bold font-mono text-purple-700 bg-purple-50 px-1 rounded">j</span>')
+        .replace(/H\^1/g, '<span class="font-bold font-mono text-accent bg-blue-50 px-1 rounded">H¹</span>')
+        .replace(/\\mathcal{T}/g, 'T')
+        .replace(/\\mathcal{E}/g, 'E')
+        .replace(/\\Phi\\psi/g, 'Φψ')
+        .replace(/\\|/g, '')
+        .replace(/\\sum/g, 'Σ')
+        .replace(/\\cong/g, '≅')
+        .replace(/\\tau/g, 'τ')
+        .replace(/\\approx/g, '≈')
+        .replace(/\$(\\mathfrak{L})\$/g, '<span class="font-bold font-mono text-blue-800">𝔏</span>')
+        .replace(/\$W\(h\)\$/g, '<span class="font-bold font-mono text-success">W(h)</span>')
+        .replace(/\$E_{max}\$/g, '<span class="font-bold font-mono text-danger">Eₓ</span>')
+        .replace(/\$\\beta_1\$/g, '<span class="font-bold font-mono text-danger">β₁</span>')
+        .replace(/\$\\to 0\$/g, '<span class="font-bold font-mono text-subtle">→ 0</span>')
+        .replace(/\\mathcal{C}\/T/g, 'C/T')
+        .replace(/\[R\]_{glob}/g, '[R]glob')
+        .replace(/E_{phys} \\sqcup E_{cog} \\sqcup E_{soc}/g, 'Ephys ⊔ Ecog ⊔ Esoc')
+        .replace(/E\_T/g, 'ET')
+        .replace(/partial ET\_v/g, '∂ETv')
+        .replace(/TGR/g, 'TGR')
+        .replace(/TIE/g, 'TIE')
+        .replace(/S \\cup \Phi\psi/g, 'S ∪ Φψ');
+};
